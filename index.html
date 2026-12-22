@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>76 STYLE – Telegram Shop R + K</title>
+<title>76 STYLE – Shop R + K</title>
 <meta name="description" content="Parfums, T-Shirts, Sweatshirts und Sets – jedes Produkt mit eigener Produktnummer.">
 <style>
 :root{--bg:#141311;--panel:#1e1c19;--card:#24211d;--line:#3a352d;--text:#f3efe7;--muted:#b8b0a1;--gold:#d4af5f;--gold2:#f0d48a;--beige:#cbb9a3;--ok:#7fc97f;--radius:16px}
@@ -23,7 +23,8 @@ header{position:sticky;top:0;z-index:30;background:rgba(20,19,17,.96);border-bot
 .hero p{color:var(--muted);margin:8px 0 0}
 .toolbar{max-width:1180px;margin:auto;padding:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chip{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px}
-.chip.active{background:var(--gold);color:#1a160d;border-color:var(--gold)}
+.chip.active{background:var(--gold);color:#1a160d;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.chip .count{opacity:.75;font-weight:600;font-size:12px;margin-left:2px}
 .toolbar select{margin-left:auto;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-weight:700}
 .grid{max-width:1180px;margin:auto;padding:14px 16px 40px;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -37,7 +38,11 @@ header{position:sticky;top:0;z-index:30;background:rgba(20,19,17,.96);border-bot
 .name{font-weight:800;line-height:1.25;cursor:pointer}
 .alias{color:var(--beige);font-size:13px}
 .note{color:var(--muted);font-size:13px}
-.price{font-size:20px;font-weight:900;color:var(--gold2);margin-top:auto}
+.price{font-size:20px;font-weight:900;color:var(--gold2);margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.oldprice{font-size:14px;font-weight:700;color:var(--muted);text-decoration:line-through}
+.rabatt{background:#b3541e;color:#fff;font-size:11px;font-weight:900;padding:3px 7px;border-radius:999px}
+.discount-badge{position:absolute;top:8px;right:8px;background:#b3541e;color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
+.var s{color:var(--muted);font-weight:600}
 .grund{color:var(--muted);font-size:11px}
 .vars{display:flex;flex-wrap:wrap;gap:6px}
 .var{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 11px;cursor:pointer;font-weight:700;font-size:13px}
@@ -62,6 +67,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
 .qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer;font-weight:900}
 .dfoot{padding:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
 .total{display:flex;justify-content:space-between;font-size:18px;font-weight:900}
+.sumline{display:flex;justify-content:space-between;font-size:14px;color:var(--muted,#666)}
+.savings{font-weight:800;color:#7ee787;margin-top:4px}
 .dfoot input,.dfoot textarea,.dfoot select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px}
 .btn{border:0;border-radius:12px;padding:13px;font-weight:900;cursor:pointer;font-size:15px;background:var(--gold);color:#1a160d}
 .btn.alt{background:transparent;border:1px solid var(--gold);color:var(--gold2)}
@@ -70,7 +77,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
 .dfoot .row{display:grid;grid-template-columns:110px 1fr;gap:8px}
 .dfoot .err{border-color:#e05a4e!important;outline:1px solid #e05a4e}
 .btn.wa{background:#25d366;color:#0b2e1a}
-.btn.tg{background:#2aabee;color:#06283d}
 .modal{position:fixed;inset:0;z-index:60;display:none;place-items:end center;background:rgba(0,0,0,.7)}
 .modal.open{display:grid}
 .sheet{background:var(--panel);width:min(640px,100vw);max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:16px}
@@ -78,9 +84,87 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
 .sheet img.big{width:100%;max-height:46dvh;object-fit:contain;background:#fff;border-radius:14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,80px);background:var(--gold);color:#1a160d;font-weight:900;padding:12px 20px;border-radius:999px;z-index:80;transition:transform .25s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
+
+/* Mobile-Optimierung */
+html,body{max-width:100%;overflow-x:hidden}
+body{-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+img{max-width:100%}
+button,input,select,textarea{touch-action:manipulation}
+.search input,.toolbar select,.dfoot input,.dfoot textarea,.dfoot select{font-size:16px;min-height:44px}
+.cartbtn,.chip,.var,.add,.btn{min-height:44px}
+.chip,.var{display:inline-flex;align-items:center;justify-content:center}
+.x{min-width:44px;min-height:44px}
+.qty button{width:44px;height:44px}
+footer{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.dfoot{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+@media(max-width:699px){
+  header{padding:8px 10px}
+  .head{gap:8px}
+  .logo{font-size:17px;letter-spacing:.08em}
+  .logo small{font-size:8px;letter-spacing:.22em}
+  .search input{padding:10px 12px}
+  .cartbtn{padding:10px 12px;font-size:14px;white-space:nowrap}
+  .hero{padding:18px 14px 2px}
+  .hero h1{font-size:30px}
+  .hero p{font-size:15px;line-height:1.5}
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:12px 12px 8px}
+  .toolbar::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:10px 14px}
+  .toolbar select{flex:0 0 auto;margin-left:4px;padding:10px 12px;max-width:46vw}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 10px 32px}
+  .card{min-width:0}
+  .body{padding:10px;gap:5px}
+  .name{font-size:15px;overflow-wrap:anywhere}
+  .alias,.note{font-size:13px}
+  .price{font-size:18px;gap:6px}
+  .add{padding:12px 8px;font-size:15px}
+  .drawer{width:100vw;border-left:0}
+  .item{grid-template-columns:56px minmax(0,1fr) auto}
+  .item img{width:56px;height:56px}
+  .dfoot{max-height:58dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .dfoot .row{grid-template-columns:1fr 1fr}
+  .modal{place-items:stretch}
+  .sheet{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;padding:14px 14px calc(20px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  .sheet img.big{max-height:42dvh}
+}
+@media(max-width:340px){
+  .grid{grid-template-columns:1fr}
+  .logo small{display:none}
+  .cartbtn{padding:10px 10px}
+}
+.offer-banner{background:linear-gradient(90deg,#b91c1c,#dc2626,#b91c1c);color:#fff;text-align:center;font-weight:800;font-size:clamp(14px,4vw,18px);line-height:1.35;padding:10px 14px;letter-spacing:.2px;box-sizing:border-box;width:100%}
+
+/* Mobile Touchscreen */
+*{-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{touch-action:manipulation}
+@media(max-width:699px){
+  header{padding:8px 10px;padding-top:calc(8px + env(safe-area-inset-top))}
+  .head{gap:8px}.logo{font-size:17px}.logo small{font-size:8px}
+  .search input{min-height:48px;font-size:16px;padding:12px 14px}
+  .cartbtn{min-height:48px;min-width:52px;padding:10px 14px;font-size:20px}
+  .hero{padding:18px 12px 2px}.hero h1{font-size:30px}.hero p{font-size:14px}
+  .toolbar{flex-wrap:nowrap;overflow-x:auto;padding:12px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toolbar::-webkit-scrollbar{display:none}
+  .chip{min-height:48px;padding:12px 16px;font-size:15px;white-space:nowrap;flex:0 0 auto}
+  .toolbar select{min-height:48px;font-size:16px;flex:0 0 auto;margin-left:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 10px 96px}
+  .body{padding:10px;gap:7px}.name{font-size:15px;min-height:38px}
+  .alias,.note{font-size:12px}.price{font-size:19px}
+  .var{min-height:44px;padding:10px 13px;font-size:14px}
+  .add{min-height:52px;font-size:16px;border-radius:14px}
+  .drawer{width:100vw;border-left:0}
+  .x{min-width:48px;min-height:48px}
+  .qty button{width:44px;height:44px;font-size:20px}
+  .drawer input,.drawer select,.drawer textarea,.form input,.form select,.form textarea{min-height:52px;font-size:16px!important}
+  .drawer button{min-height:52px}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){.grid{gap:8px;padding-left:8px;padding-right:8px}.body{padding:8px}.price{font-size:17px}}
 </style>
 </head>
 <body>
+<div class="offer-banner" role="banner">🔥 Angebot: -25% auf alle Produkte – Preise bereits reduziert!</div>
 <header><div class="head">
   <div class="logo">76 STYLE<small>SHOP R + K</small></div>
   <div class="search"><input id="q" type="search" placeholder="Suche: Name oder Produktnummer, z. B. R-PAR-094 oder K-001"></div>
@@ -89,14 +173,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
 
 <section class="hero">
   <h1>Parfums &amp; <span>Mode</span></h1>
-  <p>Jedes Produkt ist bezeichnet: <b>R</b> oder <b>K</b> – so ist bei der Bestellung klar, von welcher Seite es kommt.</p>
+  <p>Alle Artikel sind mit <b>R</b> oder <b>K</b> markiert – das sind unsere zwei Lager. Bestellst du aus beiden Lagern, fallen die Versandkosten zweimal an: <b>7 € pro Lager</b>.</p>
 </section>
 
 <nav class="toolbar" id="cats">
-  <button class="chip active" data-cat="alle">Alle</button>
-  <button class="chip" data-cat="duefte">Düfte R</button>
-  <button class="chip" data-cat="kleidung-r">Kleidung R</button>
-  <button class="chip" data-cat="shop-k">Shop K</button>
+  <button class="chip active" data-cat="alle" aria-pressed="true">Alle <span class="count">129</span></button>
+  <button class="chip" data-cat="duefte" aria-pressed="false">Düfte R <span class="count">44</span></button>
+  <button class="chip" data-cat="kleidung-r" aria-pressed="false">Kleidung R <span class="count">43</span></button>
+  <button class="chip" data-cat="shop-k" aria-pressed="false">Shop K <span class="count">42</span></button>
   <select id="sort" aria-label="Sortierung">
     <option value="std">Sortierung: Standard</option>
     <option value="low">Preis aufsteigend</option>
@@ -108,17 +192,16 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
 
 <footer>
   <b>76 STYLE · Shop R + K</b><br>
-  Bestellen: WhatsApp +56 9 2201 4513 · Telegram +917348228095<br>
   Versandkosten und Lieferzeit werden bei der Bestellung bestätigt.<br>
   Impressum · Widerrufsbelehrung · Datenschutz – vor Veröffentlichung ergänzen.
-</footer>
+<div><a href="https://wa.me/message/FH6MJE4V43DQH1" target="_blank" rel="noopener">Sende MODE76SHOP eine Nachricht auf WhatsApp</a></div></footer>
 
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="Warenkorb">
   <div class="dhead"><h2>Warenkorb</h2><button class="x" id="closeCart">×</button></div>
   <div class="items" id="items"></div>
   <div class="dfoot">
-    <div class="total"><span>Gesamt</span><span id="total">0,00 €</span></div>
+    <div class="sumline"><span>Zwischensumme</span><span id="subtotal">0,00 €</span></div><div id="shippingLines"></div><div class="total"><span>Gesamt inkl. Versand</span><span id="total">0,00 €</span></div><div class="sumline savings" id="savingsLine" hidden><span>Du sparst</span><span id="savings">0,00 € (-25%)</span></div>
     <label>Name *
       <input id="custName" placeholder="Vor- und Nachname" autocomplete="name"></label>
     <label>Adresse (Straße &amp; Hausnummer) *
@@ -138,9 +221,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
     <label>Nachricht (optional)
       <textarea id="custNote" rows="2" placeholder="Nachricht (optional)"></textarea></label>
     <button class="btn wa" id="waBtn">Per WhatsApp bestellen</button>
-    <button class="btn tg" id="tgBtn">Per Telegram bestellen</button>
     <button class="btn alt" id="orderBtn">Bestelltext kopieren</button>
-    <div class="hint">* Pflichtfelder. Nach dem Ausfüllen öffnet sich der fertige Bestelltext direkt in WhatsApp oder Telegram – nur noch auf Senden tippen.</div>
+    <div class="hint">* Pflichtfelder. Nach dem Ausfüllen öffnet sich der fertige Bestelltext direkt in WhatsApp – nur noch auf Senden tippen.</div>
   </div>
 </aside>
 
@@ -151,8 +233,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:26px 16px 90p
 /* ===== Einstellungen: hier anpassen ===== */
 const CONFIG = {
   shopName: "76 STYLE",
-  whatsappNumber: "56922014513",   /* +56 9 2201 4513 · Telegram +917348228095 */
-  telegramUsername: "+917348228095",    /* Platzhalter – hier den echten Telegram-Benutzernamen eintragen, ohne @ */
+  whatsappNumber: "56922014513",   /* +56 9 2201 4513 */
   currency: "EUR"
 };
 /* ===== Produkte: jedes mit eigener Produktnummer ===== */
@@ -160,6 +241,9 @@ const PRODUCTS = [{"sku": "PAR-001", "name": "One Million P. Rabanne", "alias": 
 
 const dsku = p => p.shop==="K" ? p.sku : "R-"+p.sku;
 const fmt = n => n.toLocaleString("de-DE",{style:"currency",currency:CONFIG.currency});
+/* 25% Rabatt: eingetragene Preise sind bereits reduziert, Originalpreis nur Anzeige */
+const oldPrice = n => Math.round(n/0.75*100)/100;
+const priceHTML = price => `<span class="oldprice">${fmt(oldPrice(price))}</span><span>${fmt(price)}</span><span class="rabatt">-25%</span>`;
 const $ = s => document.querySelector(s);
 let cat = "alle", query = "", sortMode = "std";
 const selVar = {};   /* sku -> Varianten-Index */
@@ -174,7 +258,7 @@ function grundpreis(p){
 }
 function visible(){
   let list = PRODUCTS.filter(p =>
-    (query ? true : (cat==="alle" ? true : cat==="duefte" ? p.cat==="parfums" : cat==="kleidung-r" ? (p.shop!=="K"&&p.cat!=="parfums") : p.shop==="K")) &&
+    (query ? true : (cat==="alle" ? true : cat==="duefte" ? (p.shop!=="K"&&p.cat==="parfums") : cat==="kleidung-r" ? (p.shop!=="K"&&p.cat!=="parfums") : p.shop==="K")) &&
     (dsku(p)+" "+p.sku+" "+p.name+" "+p.alias+" "+p.note).toLowerCase().includes(query));
   if(sortMode==="low")  list.sort((a,b)=>Math.min(...a.variants.map(v=>v.price))-Math.min(...b.variants.map(v=>v.price)));
   if(sortMode==="high") list.sort((a,b)=>Math.max(...b.variants.map(v=>v.price))-Math.max(...a.variants.map(v=>v.price)));
@@ -191,12 +275,12 @@ function cardHTML(p){
   const sub = [p.alias, p.note, (p.extra&&!["Solange Vorrat reicht","Sonderpreis"].includes(p.extra))?p.extra:""].filter(Boolean).join(" · ");
   return `<article class="card">
     <div class="ph" onclick="openDetail('${p.sku}')"><img loading="lazy" src="${p.img}" alt="${p.name}">
-      <span class="sku">${dsku(p)}</span>${badge}</div>
+      <span class="sku">${dsku(p)}</span><span class="discount-badge">-25%</span>${badge}</div>
     <div class="body">
       <div class="name" onclick="openDetail('${p.sku}')">${p.name}</div>
       ${sub?`<div class="note">${sub}</div>`:""}
       <div class="vars">${vars}</div>
-      <div class="price">${fmt(v.price)}</div>
+      <div class="price">${priceHTML(v.price)}</div>
       ${grundpreis(p)?`<div class="grund">${grundpreis(p)}</div>`:""}
       <button class="add" onclick="${p.variants.length>8?`openDetail('${p.sku}')`:`addToCart('${p.sku}')`}">${p.variants.length>8?"Farbe &amp; Größe wählen":"In den Warenkorb"}</button>
     </div></article>`;
@@ -225,10 +309,24 @@ function changeQty(idx,d){
   saveCart();
 }
 function saveCart(){ localStorage.setItem("76style_cart", JSON.stringify(cart)); renderCart(); }
-function cartTotal(){ return cart.reduce((s,i)=>s+PRODUCTS.find(p=>p.sku===i.sku).variants[i.v].price*i.qty,0); }
+const SHIPPING_PER_LAGER = 7; /* Versand: 7 € pro Lager (R und K sind zwei Lager) */
+function cartSubtotal(){ return cart.reduce((s,i)=>s+PRODUCTS.find(p=>p.sku===i.sku).variants[i.v].price*i.qty,0); }
+function shippingInfo(){
+  const hasR = cart.some(i=>PRODUCTS.find(p=>p.sku===i.sku).shop!=="K");
+  const hasK = cart.some(i=>PRODUCTS.find(p=>p.sku===i.sku).shop==="K");
+  return {hasR, hasK, total:(hasR?SHIPPING_PER_LAGER:0)+(hasK?SHIPPING_PER_LAGER:0)};
+}
+function cartTotal(){ return cartSubtotal()+shippingInfo().total; }
+function cartSavings(){ return Math.round(cart.reduce((s,i)=>{const pr=PRODUCTS.find(p=>p.sku===i.sku).variants[i.v].price; return s+(oldPrice(pr)-pr)*i.qty;},0)*100)/100; }
 function renderCart(){
   $("#cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
   $("#total").textContent = fmt(cartTotal());
+  const subEl = $("#subtotal"); if(subEl) subEl.textContent = fmt(cartSubtotal());
+  const sav = cartSavings(), savLine = $("#savingsLine"); if(savLine){ savLine.hidden = !(sav>0); const savEl=$("#savings"); if(savEl) savEl.textContent = fmt(sav)+" (-25%)"; }
+  const shipEl = $("#shippingLines");
+  if(shipEl){ const sh = shippingInfo(); shipEl.innerHTML =
+    (sh.hasR?`<div class="sumline"><span>Versand Lager R</span><span>${fmt(SHIPPING_PER_LAGER)}</span></div>`:"")+
+    (sh.hasK?`<div class="sumline"><span>Versand Lager K</span><span>${fmt(SHIPPING_PER_LAGER)}</span></div>`:""); }
   $("#items").innerHTML = cart.length ? cart.map((i,idx)=>{
     const p = PRODUCTS.find(x=>x.sku===i.sku), v = p.variants[i.v];
     return `<div class="item"><img src="${p.img}" alt="">
@@ -246,7 +344,11 @@ function orderText(){
     return `• ${dsku(p)}-${v.label.replace(/ /g,"").toUpperCase()} | ${p.name} | ${v.label} | ${i.qty}× | ${fmt(v.price*i.qty)}`;
   });
   let t = `Hallo ${CONFIG.shopName}, ich möchte bestellen:\n\n`+lines.join("\n")+
-          `\n\nGesamt: ${fmt(cartTotal())} (zzgl. Versand nach Absprache)`;
+          `\n\nZwischensumme: ${fmt(cartSubtotal())}`+
+          (shippingInfo().hasR?`\nVersand Lager R: ${fmt(SHIPPING_PER_LAGER)}`:"")+
+          (shippingInfo().hasK?`\nVersand Lager K: ${fmt(SHIPPING_PER_LAGER)}`:"")+
+          `\nGesamt inkl. Versand: ${fmt(cartTotal())}`+
+          (cartSavings()>0?`\nDu sparst: ${fmt(cartSavings())} (-25%)`:"");
   t += "\n\nName: "+$("#custName").value.trim();
   t += "\nAdresse: "+$("#custStreet").value.trim();
   t += "\n"+$("#custZip").value.trim()+" "+$("#custCity").value.trim();
@@ -282,10 +384,6 @@ function sendWhatsApp(){
   if(!validOrder()) return;
   window.open("https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(orderText()),"_blank");
 }
-function sendTelegram(){
-  if(!validOrder()) return;
-  window.open("https://t.me/"+CONFIG.telegramUsername+"?text="+encodeURIComponent(orderText()),"_blank");
-}
 async function copyOrder(){
   if(!validOrder()) return;
   const t = orderText();
@@ -295,16 +393,16 @@ async function copyOrder(){
 function openDetail(sku){
   const p = PRODUCTS.find(x=>x.sku===sku), vi = selVar[sku]||0, v = p.variants[vi];
   const vars = p.variants.map((x,i)=>
-    `<button class="var ${i===vi?'active':''}" onclick="pickVar('${sku}',${i});openDetail('${sku}')">${x.label} – ${fmt(x.price)}</button>`).join("");
+    `<button class="var ${i===vi?'active':''}" onclick="pickVar('${sku}',${i});openDetail('${sku}')">${x.label} – <s>${fmt(oldPrice(x.price))}</s> ${fmt(x.price)}</button>`).join("");
   $("#sheet").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:start;gap:10px">
-      <div><div class="sku" style="position:static;display:inline-block">${dsku(p)}</div>
+      <div><div class="sku" style="position:static;display:inline-block">${dsku(p)}</div> <span class="rabatt">-25%</span>
       <h2 style="margin:10px 0 4px">${p.name}</h2>
       <div class="note">${[p.alias,p.note,p.extra].filter(Boolean).join(" · ")}</div></div>
       <button class="x" onclick="closeDetail()">×</button></div>
     <img class="big" src="${p.img}" alt="${p.name}" style="margin:14px 0">
     <div class="vars">${vars}</div>
-    <div class="price" style="margin:14px 0 2px">${fmt(v.price)}</div>
+    <div class="price" style="margin:14px 0 2px">${priceHTML(v.price)}</div>
     ${grundpreis(p)?`<div class="grund">${grundpreis(p)}</div>`:""}
     <button class="add" style="margin-top:14px" onclick="addToCart('${sku}');closeDetail();openDrawer()">In den Warenkorb</button>`;
   $("#modal").classList.add("open");
@@ -319,8 +417,8 @@ function toast(msg){
 }
 $("#cats").addEventListener("click", e=>{
   const b = e.target.closest(".chip"); if(!b) return;
-  document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));
-  b.classList.add("active"); cat = b.dataset.cat; render();
+  document.querySelectorAll(".chip").forEach(c=>{c.classList.remove("active");c.setAttribute("aria-pressed","false");});
+  b.classList.add("active"); b.setAttribute("aria-pressed","true"); cat = b.dataset.cat; render();
 });
 $("#q").addEventListener("input", e=>{ query = e.target.value.trim().toLowerCase(); render(); });
 $("#sort").addEventListener("change", e=>{ sortMode = e.target.value; render(); });
@@ -330,61 +428,10 @@ $("#overlay").onclick = closeDrawer;
 $("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeDetail(); });
 $("#orderBtn").onclick = copyOrder;
 $("#waBtn").onclick = sendWhatsApp;
-$("#tgBtn").onclick = sendTelegram;
 FORM_FIELDS.forEach(id=>$("#"+id).addEventListener("input",e=>e.target.classList.remove("err")));
 document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeDrawer(); closeDetail(); } });
 loadForm();
 render();
-</script>
-
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script>
-/* ===== Telegram Mini App ===== */
-(function(){
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if(!tg || !tg.initData) return; /* normal browser: WhatsApp/Telegram links stay active */
-  tg.ready(); tg.expand();
-  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-  if(user && !$("#custName").value){
-    $("#custName").value = [user.first_name, user.last_name].filter(Boolean).join(" ");
-  }
-  const mb = tg.MainButton;
-  function syncMainButton(){
-    const n = cart.reduce((s,i)=>s+i.qty,0);
-    mb.setText(n ? "Warenkorb ("+n+") · "+fmt(cartTotal())+" – Bestellung senden"
-                 : "Produkte auswählen");
-    mb.show();
-  }
-  const origRenderCart = renderCart;
-  renderCart = function(){ origRenderCart(); syncMainButton(); };
-  const origAdd = addToCart;
-  addToCart = function(sku){ origAdd(sku); if(tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light"); };
-  function sendOrderToBot(){
-    if(!validOrder()){ openDrawer(); return; }
-    const payload = JSON.stringify({
-      type: "order",
-      text: orderText(),
-      total: cartTotal(),
-      items: cart.map(i=>{
-        const p = PRODUCTS.find(x=>x.sku===i.sku), v = p.variants[i.v];
-        return {sku: dsku(p), name: p.name, variant: v.label, qty: i.qty, price: v.price};
-      })
-    });
-    if(payload.length > 4000){ /* sendData limit: fall back to Telegram link */
-      window.open("https://t.me/"+CONFIG.telegramUsername+"?text="+encodeURIComponent(orderText()),"_blank");
-      return;
-    }
-    tg.sendData(payload); /* bot receives web_app_data and forwards the order */
-  }
-  mb.onClick(function(){
-    if(!$("#drawer").classList.contains("open")){ openDrawer(); return; }
-    sendOrderToBot();
-  });
-  /* Telegram button inside the cart sends straight to the bot */
-  $("#tgBtn").textContent = "Bestellung an Shop senden";
-  $("#tgBtn").onclick = sendOrderToBot;
-  syncMainButton();
-})();
 </script>
 </body>
 </html>
