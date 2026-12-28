@@ -204,6 +204,36 @@ body{padding-bottom:78px}
 .favbtn{position:absolute;top:8px;right:64px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid #3b4d73;background:rgba(10,17,32,.8);color:#fff;font-size:20px;cursor:pointer}
 .favbtn.on{color:#ff2daa;border-color:#ff2daa}
 @media(min-width:900px){.bottomnav{display:none}body{padding-bottom:0}}
+
+/* Streetwear Lime Design wie Vorlage */
+:root{--bg:#050505;--panel:#0d0d0d;--card:#111;--line:#2b2b2b;--text:#fff;--muted:#c9c9c9;--gold:#b6e61e;--gold2:#fff;--beige:#d8d8d8}
+body{background:#050505}
+.offer-banner{background:#b6e61e!important;color:#000!important;font-weight:900;text-transform:uppercase}
+header{background:rgba(5,5,5,.97);border-bottom:1px solid #222}
+.logo{background:none;color:#fff;-webkit-text-fill-color:#fff;text-transform:uppercase}
+.logo small{color:#b6e61e}
+.search input{background:#151515;border-color:#333}
+.cartbtn{background:#111;border:1px solid #b6e61e;color:#fff}
+.cartbtn b{background:#b6e61e;color:#000}
+.hero{text-align:left;padding:34px 16px 10px;background:linear-gradient(115deg,rgba(0,0,0,.92) 45%,rgba(255,77,0,.35)),radial-gradient(600px 300px at 90% 20%,rgba(182,230,30,.25),transparent)}
+.hero h1{font-size:clamp(44px,11vw,84px);line-height:.95;text-transform:uppercase;font-style:italic;text-shadow:none}
+.hero h1 .lime{color:#b6e61e}
+.hero h1:after{margin:12px 0 0;background:#b6e61e;height:6px;transform:skewX(-18deg)}
+.hero p{margin:16px 0 0;color:#eee}
+.chip{height:64px;min-width:0;flex:1;border-radius:999px;background:#0d0d0d!important;background-image:none!important;border:1px solid #555;align-items:center;justify-content:center;text-align:center;font-size:16px;text-transform:uppercase}
+.chip .count{display:inline;color:#b6e61e}
+.chip.active{border-color:#b6e61e;box-shadow:0 0 0 2px #b6e61e;color:#b6e61e}
+.card{background:#111;border-color:#2b2b2b;border-radius:10px}
+.sku{background:#000;border-color:#b6e61e;color:#b6e61e}
+.discount-badge,.rabatt,.badge{background:#b6e61e;color:#000;box-shadow:none}
+.name .rk{color:#b6e61e;font-weight:950}
+.price{color:#b6e61e}.oldprice{color:#999}
+.var.active{color:#000;background:#b6e61e;border-color:#b6e61e;box-shadow:none}
+.add{background:#b6e61e;color:#000;border-radius:6px;text-transform:uppercase;box-shadow:none}
+.bottomnav{background:rgba(5,5,5,.98);border-top-color:#2b2b2b}
+.bottomnav button.active{color:#b6e61e}
+.drawer{background:#0d0d0d}.item{background:#151515}
+.btn.wa{background:#b6e61e!important;color:#000!important}
 </style>
 </head>
 <body>
@@ -215,15 +245,15 @@ body{padding-bottom:78px}
 </div></header>
 
 <section class="hero">
-  <h1>76.Style</h1>
-  <p>R und K sind zwei verschiedene Lager, deshalb können doppelte Versandkosten entstehen (7 € pro Lager).</p>
+  <h1><span class="lime">Dein Style.</span><br>Deine Strasse.</h1>
+  <p>Streetwear für echte Charaktere. Zeitlos, urban, unabhängig. R und K sind zwei Lager – 7 € Versand pro Lager.</p>
 </section>
 
 <nav class="toolbar" id="cats">
   <button class="chip active" data-cat="alle" aria-pressed="true">Angebote <span class="count">129</span></button>
   <button class="chip" data-cat="duefte" aria-pressed="false">Düfte <span class="count">44</span></button>
-  <button class="chip" data-cat="kleidung-r" aria-pressed="false">Kleidung R <span class="count">43</span></button>
-  <button class="chip" data-cat="shop-k" aria-pressed="false">Kleidung K <span class="count">42</span></button>
+  <button class="chip" data-cat="kleidung-r" aria-pressed="false">Kleidung <span class="count">85</span></button>
+  
   <select id="sort" aria-label="Sortierung">
     <option value="std">Sortierung: Standard</option>
     <option value="low">Preis aufsteigend</option>
@@ -301,7 +331,7 @@ function grundpreis(p){
 }
 function visible(){
   let list = PRODUCTS.filter(p =>
-    (query ? true : (cat==="alle" ? true : cat==="duefte" ? (p.shop!=="K"&&p.cat==="parfums") : cat==="kleidung-r" ? (p.shop!=="K"&&p.cat!=="parfums") : p.shop==="K")) &&
+    (query ? true : (cat==="alle" ? true : cat==="duefte" ? (p.shop!=="K"&&p.cat==="parfums") : cat==="kleidung-r" ? (p.cat!=="parfums") : p.shop==="K")) &&
     (dsku(p)+" "+p.sku+" "+p.name+" "+p.alias+" "+p.note).toLowerCase().includes(query));
   if(sortMode==="low")  list.sort((a,b)=>Math.min(...a.variants.map(v=>v.price))-Math.min(...b.variants.map(v=>v.price)));
   if(sortMode==="high") list.sort((a,b)=>Math.max(...b.variants.map(v=>v.price))-Math.max(...a.variants.map(v=>v.price)));
@@ -320,7 +350,7 @@ function cardHTML(p){
     <div class="ph" onclick="openDetail('${p.sku}')"><img loading="lazy" src="${p.img}" alt="${p.name}">
       <span class="sku">${dsku(p)}</span><span class="discount-badge">-25%</span>${badge}</div>
     <div class="body">
-      <div class="name" onclick="openDetail('${p.sku}')">${p.name}</div>
+      <div class="name" onclick="openDetail('${p.sku}')"><span class="rk">[${p.shop==="K"?"K":"R"}]</span> ${p.name}</div>
       ${sub?`<div class="note">${sub}</div>`:""}
       <div class="vars">${vars}</div>
       <div class="price">${priceHTML(v.price)}</div>
