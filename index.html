@@ -252,8 +252,8 @@ header{background:rgba(5,5,5,.97);border-bottom:1px solid #222}
 
 <nav class="toolbar" id="cats">
   
-  <button class="chip" data-cat="duefte" aria-pressed="false">Düfte <span class="count">44</span></button>
   <button class="chip" data-cat="kleidung-r" aria-pressed="false">Kleidung <span class="count">85</span></button>
+  <button class="chip" data-cat="duefte" aria-pressed="false">Düfte <span class="count">44</span></button>
   
   <select id="sort" aria-label="Sortierung">
     <option value="std">Sortierung: Standard</option>
@@ -331,7 +331,7 @@ function grundpreis(p){
   return v.ml ? fmt(v.price/v.ml*100)+" / 100 ml" : "";
 }
 function visible(){
-  let list = PRODUCTS.filter(p =>
+  let list = [...PRODUCTS].sort((a,b)=>(a.cat==="parfums")-(b.cat==="parfums")).filter /* Kleidung zuerst */(p =>
     (query ? true : (cat==="alle" ? true : cat==="duefte" ? (p.shop!=="K"&&p.cat==="parfums") : cat==="kleidung-r" ? (p.cat!=="parfums") : p.shop==="K")) &&
     (dsku(p)+" "+p.sku+" "+p.name+" "+p.alias+" "+p.note).toLowerCase().includes(query));
   if(sortMode==="low")  list.sort((a,b)=>Math.min(...a.variants.map(v=>v.price))-Math.min(...b.variants.map(v=>v.price)));
