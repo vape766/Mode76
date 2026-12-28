@@ -538,7 +538,7 @@ addFavButtons();
 document.querySelectorAll('.bottomnav button').forEach(function(b){b.onclick=function(){
  document.querySelectorAll('.bottomnav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');
  var n=b.dataset.nav;
- if(n==='home'){document.querySelector('[data-cat="alle"]').click();window.scrollTo({top:0,behavior:'smooth'});}
+ if(n==='home'){window.scrollTo({top:0,behavior:'smooth'});}
  if(n==='cats')document.getElementById('cats').scrollIntoView({behavior:'smooth'});
  if(n==='search'){window.scrollTo({top:0,behavior:'smooth'});setTimeout(function(){document.getElementById('q').focus()},350);}
  if(n==='fav'){if(!favs.length){alert('Noch keine Favoriten. Tippe auf das Herz bei einem Produkt.');}
