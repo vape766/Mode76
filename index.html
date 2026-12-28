@@ -237,7 +237,7 @@ header{background:rgba(5,5,5,.97);border-bottom:1px solid #222}
 .hero-banner{max-width:1180px;margin:auto}.hero-banner img{width:100%;display:block}.sel-head{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:18px auto 4px;padding:0 16px;font-weight:900;text-transform:uppercase}.sel-all{color:#b6e61e;font-size:13px;text-transform:none}</style>
 </head>
 <body>
-<div class="offer-banner" role="banner">🔥 Angebot: -25% auf alle Produkte – Preise bereits reduziert!</div>
+<div class="offer-banner" role="banner">🔥 -25% auf alle Produkte · Sonderangebot: Kauf 4 Zahl 3 aus Lager R (Artikel bis 20 €)</div>
 <header><div class="head">
   <div class="logo">76.Style<small>URBAN • STREETWEAR</small></div>
   <div class="search"><input id="q" type="search" placeholder="Suche: Name oder Produktnummer, z. B. R-PAR-094 oder K-001"></div>
@@ -390,13 +390,20 @@ function shippingInfo(){
   const hasK = cart.some(i=>PRODUCTS.find(p=>p.sku===i.sku).shop==="K");
   return {hasR, hasK, total:(hasR?SHIPPING_PER_LAGER:0)+(hasK?SHIPPING_PER_LAGER:0)};
 }
-function cartTotal(){ return cartSubtotal()+shippingInfo().total; }
+function promoDiscount(){ /* Sonderangebot Kauf 4 Zahl 3: Lager R, Artikel bis 20 EUR, guenstigste gratis */
+  const units=[];
+  cart.forEach(i=>{const p=PRODUCTS.find(x=>x.sku===i.sku); if(p.shop!=="K"){const pr=p.variants[i.v].price; if(pr<=20) for(let n=0;n<i.qty;n++) units.push(pr);}});
+  units.sort((a,b)=>a-b);
+  const free=Math.floor(units.length/4);
+  return Math.round(units.slice(0,free).reduce((s,x)=>s+x,0)*100)/100;
+}
+function cartTotal(){ return cartSubtotal()-promoDiscount()+shippingInfo().total; }
 function cartSavings(){ return Math.round(cart.reduce((s,i)=>{const pr=PRODUCTS.find(p=>p.sku===i.sku).variants[i.v].price; return s+(oldPrice(pr)-pr)*i.qty;},0)*100)/100; }
 function renderCart(){
   $("#cartCount").textContent = cart.reduce((s,i)=>s+i.qty,0);
   $("#total").textContent = fmt(cartTotal());
   const subEl = $("#subtotal"); if(subEl) subEl.textContent = fmt(cartSubtotal());
-  const sav = cartSavings(), savLine = $("#savingsLine"); if(savLine){ savLine.hidden = !(sav>0); const savEl=$("#savings"); if(savEl) savEl.textContent = fmt(sav)+" (-25%)"; }
+  const sav = cartSavings(), savLine = $("#savingsLine"); if(savLine){ savLine.hidden = !(sav>0); const savEl=$("#savings"); if(savEl) savEl.textContent = fmt(sav+promoDiscount())+" (-25%"+(promoDiscount()>0?" + Kauf 4 Zahl 3 R":"")+")"; }
   const shipEl = $("#shippingLines");
   if(shipEl){ const sh = shippingInfo(); shipEl.innerHTML =
     (sh.hasR?`<div class="sumline"><span>Versand Lager R</span><span>${fmt(SHIPPING_PER_LAGER)}</span></div>`:"")+
@@ -421,7 +428,7 @@ function orderText(){
           `\n\nZwischensumme: ${fmt(cartSubtotal())}`+
           (shippingInfo().hasR?`\nVersand Lager R: ${fmt(SHIPPING_PER_LAGER)}`:"")+
           (shippingInfo().hasK?`\nVersand Lager K: ${fmt(SHIPPING_PER_LAGER)}`:"")+
-          `\nGesamt inkl. Versand: ${fmt(cartTotal())}`+
+          (promoDiscount()>0?`\nSonderangebot Kauf 4 Zahl 3 (Lager R bis 20 €): -${fmt(promoDiscount())}`:"")+`\nGesamt inkl. Versand: ${fmt(cartTotal())}`+
           (cartSavings()>0?`\nDu sparst: ${fmt(cartSavings())} (-25%)`:"");
   t += "\n\nName: "+$("#custName").value.trim();
   t += "\nAdresse: "+$("#custStreet").value.trim();
